@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Windows-focused Cyber Security practical guide with step-by-step commands for Nmap, OpenVAS, John the Ripper, Firewall, Snort, OpenSSL, OWASP ZAP, SQL Injection, XSS, GPG and Wireshark.">
+<title>Cyber Security Practicals | Command & Step Guide</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#e8eef8;--muted:#a7b5ca;--line:#293a54;--accent:#73b7ff;--green:#70d6a2;--yellow:#ffd27a;--red:#ff8d8d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:34px 22px 26px;background:linear-gradient(135deg,#12223a,#0b1220);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}header p{color:var(--muted);max-width:850px;margin:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;max-width:1180px;margin:24px auto;padding:0 18px}
+nav{position:sticky;top:14px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;max-height:calc(100vh - 28px);overflow:auto}
+nav strong{display:block;margin-bottom:10px}nav a{display:block;color:var(--muted);text-decoration:none;padding:7px 9px;border-radius:8px;font-size:13px}nav a:hover{background:var(--panel2);color:var(--text)}
+main{min-width:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.toolbar input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text);font:inherit}.toolbar button,.copy{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#203451;color:var(--text);padding:7px 11px;font:inherit}.toolbar button:hover,.copy:hover{border-color:var(--accent)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;scroll-margin-top:16px}
+h2{margin:0 0 6px;font-size:24px}h3{margin:22px 0 8px;font-size:17px;color:#cfe4ff}p{margin:8px 0;color:var(--muted)}ol,ul{padding-left:22px;color:var(--muted)}li{margin:6px 0}code{font-family:Consolas,Monaco,monospace}
+pre{position:relative;background:#080e18;border:1px solid #25354d;border-radius:10px;padding:15px;padding-top:42px;overflow:auto;color:#d9e9ff;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 16px}
+pre code{font-size:13px;line-height:1.55}.copy{position:absolute;right:8px;top:8px;font-size:12px;padding:5px 9px}
+.note{border-left:3px solid var(--yellow);background:#241f16;padding:10px 13px;border-radius:6px;color:#f7dfb0;margin:12px 0}.safe{border-left-color:var(--green);background:#13271f;color:#bdebd3}.danger{border-left-color:var(--red);background:#2b191d;color:#ffd0d0}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:14px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:var(--panel2);color:#d8e8ff}td{color:var(--muted)}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);padding:2px 8px;border-radius:999px;color:var(--yellow);margin-left:8px;vertical-align:middle}
+footer{max-width:1180px;margin:0 auto;padding:0 18px 35px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}.small{font-size:13px}.result{color:var(--green);font-weight:600}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:0;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav strong{grid-column:1/-1}}
+@media(max-width:520px){section{padding:16px}.layout{padding:0 12px}header{padding:26px 12px}nav{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#111}header,section,nav{background:#fff;color:#111;border:1px solid #ccc}p,li,td{color:#333}pre{background:#f4f4f4;color:#111;white-space:pre-wrap}.copy,.toolbar,nav{display:none!important}.layout{display:block}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>Cyber Security Practicals</h1>
+<p>Step-by-step practical reference with Windows CMD / PowerShell commands, expected results, and important notes. Built for quick use during lab preparation.</p>
+<div class="pills"><span class="pill">Windows-first</span><span class="pill">Copyable commands</span><span class="pill">11 included practicals</span><span class="pill">Single HTML file</span></div>
+</div>
+</header>
+<div class="layout">
+<nav aria-label="Practical navigation">
+<strong>Jump to practical</strong>
+<a href="#nmap">02 · Nmap</a><a href="#openvas">03 · OpenVAS</a><a href="#john">04 · John the Ripper</a>
+<a href="#firewall">05 · Firewall</a><a href="#snort">06 · Snort IDS</a><a href="#openssl">07 · OpenSSL</a>
+<a href="#zap">08 · OWASP ZAP</a><a href="#sqli">09 · SQL Injection</a><a href="#xss">10 · XSS</a>
+<a href="#gpg">12 · GPG Signature</a><a href="#wireshark">13 · Wireshark</a><a href="#safety">Safety & troubleshooting</a>
+</nav>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search a practical, command, filter or topic…" aria-label="Search guide">
+<button onclick="window.print()">Print / Save PDF</button>
+<button id="clear">Clear search</button>
+</div>
+
+<section id="nmap" class="practical">
+<h2>Assignment 2 – Nmap Port Scanning</h2>
+<p><b>Aim:</b> Discover open ports and identify services on a system you own or are authorized to test.</p>
+<h3>Step 1 – Check your network details</h3>
+<pre><code>ipconfig
+ipconfig /all</code></pre>
+<h3>Step 2 – Check Nmap installation</h3>
+<pre><code>nmap --version</code></pre>
+<h3>Step 3 – Scan your own computer</h3>
+<pre><code>nmap 127.0.0.1</code></pre>
+<h3>Step 4 – Fast scan</h3>
+<pre><code>nmap -F 127.0.0.1</code></pre>
+<h3>Step 5 – Detect service versions</h3>
+<pre><code>nmap -sV 127.0.0.1</code></pre>
+<h3>Step 6 – OS detection (may require Administrator)</h3>
+<pre><code>nmap -O 127.0.0.1</code></pre>
+<h3>Step 7 – Scan all TCP ports</h3>
+<pre><code>nmap -p- 127.0.0.1</code></pre>
+<h3>Step 8 – Scan an authorized LAN device</h3>
+<pre><code>nmap -sV 172.20.10.2</code></pre>
+<p>Replace <code>172.20.10.2</code> with the permitted target IP address.</p>
+<table><tr><th>Option</th><th>Meaning</th></tr><tr><td><code>-F</code></td><td>Fast scan of common ports</td></tr><tr><td><code>-sV</code></td><td>Service/version detection</td></tr><tr><td><code>-O</code></td><td>Operating-system detection</td></tr><tr><td><code>-p-</code></td><td>All TCP ports</td></tr></table>
+<div class="note">Only scan your own device, lab network, or systems for which you have explicit permission.</div>
+</section>
+
+<section id="openvas" class="practical">
+<h2>Assignment 3 – OpenVAS / Greenbone Vulnerability Management <span class="tag">Kali Linux</span></h2>
+<p><b>Aim:</b> Identify known vulnerabilities on an authorized lab target. These commands are for Kali Linux, not Windows CMD.</p>
+<h3>Step 1 – Update package lists and install updates</h3>
+<pre><code>sudo apt update
+sudo apt full-upgrade -y</code></pre>
+<h3>Step 2 – Install GVM</h3>
+<pre><code>sudo apt install gvm -y</code></pre>
+<h3>Step 3 – Initial setup</h3>
+<pre><code>sudo gvm-setup</code></pre>
+<p>Setup downloads vulnerability feeds and configures services. It can take a while. Save the generated administrator credentials securely.</p>
+<h3>Step 4 – Check setup</h3>
+<pre><code>sudo gvm-check-setup</code></pre>
+<h3>Step 5 – Start GVM</h3>
+<pre><code>sudo gvm-start</code></pre>
+<h3>Step 6 – Open the web interface</h3>
+<pre><code>https://127.0.0.1:9392</code></pre>
+<h3>Step 7 – Run the scan in the browser</h3>
+<ol><li>Sign in with the credentials generated during setup.</li><li>Create a target for your authorized lab machine IP.</li><li>Create a scan task and select that target.</li><li>Choose <b>Full and Fast</b> if available.</li><li>Start the task and review the report when it completes.</li></ol>
+<h3>Troubleshooting</h3>
+<pre><code>sudo gvm-check-setup
+sudo gvm-stop
+sudo gvm-start
+sudo systemctl status gvmd
+sudo systemctl status ospd-openvas
+sudo ss -tlnp | grep 9392</code></pre>
+<div class="note">GVM commands and service names can vary by Kali / Greenbone release. Follow any correction or instruction printed by <code>gvm-check-setup</code>.</div>
+</section>
+
+<section id="john" class="practical">
+<h2>Assignment 4 – John the Ripper</h2>
+<p><b>Aim:</b> Demonstrate password-auditing concepts with a test PDF that you created or are authorized to assess. Do not use these steps against other people's files or accounts.</p>
+<h3>Step 1 – Open the John folder (example path)</h3>
+<pre><code>cd /d D:\\abhijeet\\john-1.9.0-jumbo-1-win64\\run</code></pre>
+<p>Adjust the path to the folder where you extracted John.</p>
+<h3>Step 2 – Check installation and available formats</h3>
+<pre><code>john.exe --version
+john.exe --list=formats
+john.exe --list=formats | findstr /i pdf</code></pre>
+<h3>Step 3 – Create a working folder</h3>
+<pre><code>mkdir C:\\JohnRipper
+cd /d C:\\JohnRipper</code></pre>
+<h3>Step 4 – Check Python</h3>
+<pre><code>py --version</code></pre>
+<h3>Step 5 – Obtain the PDF hash extractor</h3>
+<p>Use the <code>pdf2john.py</code> script distributed with the same John the Ripper Jumbo release where possible. If it is in the John run folder, copy it into your working folder. Avoid relying on a random third-party download.</p>
+<h3>Step 6 – Extract the hash from your own test PDF</h3>
+<pre><code>py pdf2john.py abc.pdf &gt; pdf_hash.txt</code></pre>
+<h3>Step 7 – Inspect the extracted hash</h3>
+<pre><code>notepad pdf_hash.txt</code></pre>
+<h3>Step 8 – Run an authorized wordlist audit</h3>
+<pre><code>cd /d D:\\abhijeet\\john-1.9.0-jumbo-1-win64\\run
+john.exe --list=formats | findstr /i pdf
+john.exe --wordlist=passwords.txt --format=PDF C:\\JohnRipper\\pdf_hash.txt</code></pre>
+<p>Use the exact PDF format label reported by your installed build if it differs from <code>PDF</code>. The wordlist file must exist at the path you specify.</p>
+<h3>Step 9 – Display results and status</h3>
+<pre><code>john.exe --show --format=PDF C:\\JohnRipper\\pdf_hash.txt
+john.exe --status</code></pre>
+<div class="note">A wordlist only tests entries it contains. No result does not prove that a password is impossible to recover.</div>
+</section>
+
+<section id="firewall" class="practical">
+<h2>Assignment 5 – Windows Defender Firewall</h2>
+<p><b>Aim:</b> Inspect firewall profiles and create a rule to block inbound TCP traffic on a selected port. Run PowerShell as Administrator.</p>
+<h3>Step 1 – Check firewall profiles</h3>
+<pre><code>Get-NetFirewallProfile</code></pre>
+<h3>Step 2 – Enable all profiles</h3>
+<pre><code>Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True</code></pre>
+<h3>Step 3 – Verify profiles</h3>
+<pre><code>Get-NetFirewallProfile</code></pre>
+<h3>Step 4 – List firewall rules</h3>
+<pre><code>Get-NetFirewallRule</code></pre>
+<h3>Step 5 – Create a rule blocking inbound TCP port 23</h3>
+<pre><code>New-NetFirewallRule -DisplayName "Block Telnet Port 23" -Direction Inbound -Protocol TCP -LocalPort 23 -Action Block -Profile Any</code></pre>
+<h3>Step 6 – Verify the rule and port filter</h3>
+<pre><code>Get-NetFirewallRule -DisplayName "Block Telnet Port 23"
+Get-NetFirewallRule -DisplayName "Block Telnet Port 23" | Get-NetFirewallPortFilter</code></pre>
+<h3>Step 7 – Check your IP and test a port</h3>
+<pre><code>ipconfig</code></pre>
+<pre><code>Test-NetConnection -ComputerName 127.0.0.1 -Port 23</code></pre>
+<h3>Step 8 – Disable, enable, or remove the rule</h3>
+<pre><code>Disable-NetFirewallRule -DisplayName "Block Telnet Port 23"
+Enable-NetFirewallRule -DisplayName "Block Telnet Port 23"
+Remove-NetFirewallRule -DisplayName "Block Telnet Port 23"</code></pre>
+<div class="note">A failed connection does not by itself prove that the firewall blocked it; no service may be listening on that port. Use a controlled test service or a second authorized lab machine to validate filtering.</div>
+</section>
+
+<section id="snort" class="practical">
+<h2>Assignment 6 – Snort Intrusion Detection</h2>
+<p><b>Aim:</b> Configure a simple ICMP alert rule and observe matching traffic. The commands below assume Snort 2 for Windows. Paths and interface numbers vary by installation.</p>
+<h3>Step 1 – Check Snort</h3>
+<pre><code>snort -V</code></pre>
+<h3>Step 2 – List capture interfaces</h3>
+<pre><code>snort.exe -W</code></pre>
+<p>Note the number for your active Wi-Fi / Ethernet adapter.</p>
+<h3>Step 3 – Open the rules file</h3>
+<pre><code>notepad C:\\Snort\\rules\\local.rules</code></pre>
+<p>Add this rule, then save:</p>
+<pre><code>alert icmp any any -&gt; any any (msg:"ICMP Packet Detected"; sid:1000001; rev:1;)</code></pre>
+<h3>Step 4 – Ensure local.rules is included</h3>
+<pre><code>notepad C:\\Snort\\etc\\snort.conf</code></pre>
+<p>Ensure the configuration includes:</p>
+<pre><code>include $RULE_PATH/local.rules</code></pre>
+<h3>Step 5 – Test the configuration</h3>
+<pre><code>snort.exe -T -c C:\\Snort\\etc\\snort.conf</code></pre>
+<h3>Step 6 – Start Snort on the selected interface</h3>
+<pre><code>snort.exe -A console -q -c C:\\Snort\\etc\\snort.conf -i 1</code></pre>
+<p>Replace <code>1</code> with the interface number from <code>snort.exe -W</code>. Run from the Snort binary folder or use its full path.</p>
+<h3>Step 7 – Generate test traffic in a second CMD window</h3>
+<pre><code>ping 127.0.0.1</code></pre>
+<p>For loopback traffic, capture support depends on the selected Npcap interface. If no alert appears, ping an authorized second lab machine and select the correct physical interface.</p>
+<h3>Step 8 – Stop Snort</h3>
+<pre><code>Ctrl + C</code></pre>
+<div class="note">If Snort 3 is installed, its command-line options and configuration differ. Do not mix Snort 2 configuration instructions with Snort 3.</div>
+</section>
+
+<section id="openssl" class="practical">
+<h2>Assignment 7 – OpenSSL Encryption</h2>
+<p><b>Aim:</b> Demonstrate symmetric AES encryption/decryption and asymmetric RSA encryption/decryption.</p>
+<h3>Step 1 – Install OpenSSL (PowerShell)</h3>
+<pre><code>winget install --id ShiningLight.OpenSSL.Light -e</code></pre>
+<h3>Step 2 – Reopen terminal and verify</h3>
+<pre><code>openssl version</code></pre>
+<h3>Step 3 – Create a working folder and input file</h3>
+<pre><code>mkdir C:\\OpenSSL_Practical
+cd /d C:\\OpenSSL_Practical
+notepad message.txt</code></pre>
+<p>Write a short test message and save the file.</p>
+<h3>Symmetric encryption – AES-256-CBC</h3>
+<h3>Step 4 – Encrypt</h3>
+<pre><code>openssl enc -aes-256-cbc -salt -pbkdf2 -iter 100000 -in message.txt -out encrypted.enc</code></pre>
+<p>Enter and confirm a strong test passphrase when prompted.</p>
+<h3>Step 5 – Decrypt</h3>
+<pre><code>openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -in encrypted.enc -out decrypted.txt</code></pre>
+<p>Enter the same passphrase.</p>
+<h3>Step 6 – Verify decrypted text</h3>
+<pre><code>notepad decrypted.txt</code></pre>
+<h3>Asymmetric encryption – RSA</h3>
+<h3>Step 7 – Generate a private key</h3>
+<pre><code>openssl genpkey -algorithm RSA -out private.pem -pkeyopt rsa_keygen_bits:2048</code></pre>
+<h3>Step 8 – Derive the public key</h3>
+<pre><code>openssl pkey -in private.pem -pubout -out public.pem</code></pre>
+<h3>Step 9 – Create a short input file</h3>
+<pre><code>notepad secret.txt</code></pre>
+<h3>Step 10 – Encrypt with public key</h3>
+<pre><code>openssl pkeyutl -encrypt -pubin -inkey public.pem -in secret.txt -out secret.enc -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256</code></pre>
+<h3>Step 11 – Decrypt with private key</h3>
+<pre><code>openssl pkeyutl -decrypt -inkey private.pem -in secret.enc -out secret_decrypted.txt -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256</code></pre>
+<h3>Step 12 – Verify</h3>
+<pre><code>notepad secret_decrypted.txt</code></pre>
+<div class="note">RSA is suitable only for small data. Real systems commonly encrypt large files with AES and encrypt the AES key with RSA. Keep <code>private.pem</code> secret.</div>
+</section>
+
+<section id="zap" class="practical">
+<h2>Assignment 8 – OWASP ZAP Web Application Testing</h2>
+<p><b>Aim:</b> Scan an authorized web application and inspect reported security alerts.</p>
+<h3>Step 1 – Install ZAP (PowerShell)</h3>
+<pre><code>winget install --id=ZAP.ZAP -e</code></pre>
+<p>Alternatively, download the installer from <a href="https://www.zaproxy.org/download/" target="_blank" rel="noopener">the official ZAP download page</a>. Follow the installer prompts; Java requirements depend on the current package.</p>
+<h3>Step 2 – Launch ZAP</h3>
+<p>Open OWASP ZAP from the Windows Start menu. The installed executable path may vary.</p>
+<h3>Step 3 – Choose an authorized target</h3>
+<p>For your local Flask test app, use:</p>
+<pre><code>http://127.0.0.1:5000</code></pre>
+<h3>Step 4 – Run an automated scan</h3>
+<ol><li>Open <b>Quick Start</b>.</li><li>Choose <b>Automated Scan</b>.</li><li>Enter the authorized target URL.</li><li>Click <b>Attack</b> and wait for completion.</li><li>Open <b>Alerts</b> and inspect risk, evidence, URL and remediation advice.</li><li>Use the Report menu to generate an HTML report if available.</li></ol>
+<div class="note">Active scanning sends requests that may alter data or affect availability. Use a lab application or obtain explicit permission before scanning.</div>
+</section>
+
+<section id="sqli" class="practical">
+<h2>Assignment 9 – SQL Injection (Local Demonstration)</h2>
+<p><b>Aim:</b> Demonstrate why unsafe SQL string concatenation is vulnerable, then fix it with parameterized queries. Use only this local toy application.</p>
+<h3>Step 1 – Create folder and check Python</h3>
+<pre><code>mkdir SQLi_Practical
+cd /d SQLi_Practical
+python --version</code></pre>
+<h3>Step 2 – Create the demo file</h3>
+<pre><code>notepad sqli_demo.py</code></pre>
+<p>Paste the following intentionally vulnerable local-lab program:</p>
+<pre><code>import sqlite3
+
+conn = sqlite3.connect("users.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (
+    username TEXT,
+    password TEXT
+)
+""")
+cursor.execute("DELETE FROM users")
+cursor.execute("INSERT INTO users VALUES ('admin', 'admin123')")
+conn.commit()
+
+print("SQL Injection Demonstration")
+username = input("Enter username: ")
+password = input("Enter password: ")
+
+# Intentionally vulnerable: never use this pattern in production
+query = (
+    "SELECT * FROM users WHERE username = '"
+    + username
+    + "' AND password = '"
+    + password
+    + "'"
+)
+print("\\nSQL Query:", query)
+
+cursor.execute(query)
+result = cursor.fetchone()
+
+print("Login Successful!" if result else "Invalid Username or Password")
+conn.close()</code></pre>
+<h3>Step 3 – Run and test normal login</h3>
+<pre><code>python sqli_demo.py</code></pre>
+<p>Test username <code>admin</code> and password <code>admin123</code>.</p>
+<h3>Step 4 – Test the local SQL injection</h3>
+<p>Run the program again and enter the following as the username, then enter any password:</p>
+<pre><code>' OR '1'='1' --</code></pre>
+<p>In this deliberately vulnerable toy program, the login may succeed because the injected condition is always true and the trailing SQL is commented out.</p>
+<h3>Step 5 – Fix the query</h3>
+<p>Replace the concatenated query and execution with parameterized SQL:</p>
+<pre><code>query = """
+SELECT * FROM users
+WHERE username = ? AND password = ?
+"""
+cursor.execute(query, (username, password))
+result = cursor.fetchone()</code></pre>
+<h3>Step 6 – Test the fix</h3>
+<pre><code>python sqli_demo.py</code></pre>
+<p>Try the same test input. It should now be treated as ordinary text and the login should fail.</p>
+<div class="note danger">This sample intentionally stores a simple demonstration password and is not production authentication code. Real applications must also use strong password hashing, such as Argon2id or bcrypt.</div>
+</section>
+
+<section id="xss" class="practical">
+<h2>Assignment 10 – Cross-Site Scripting (XSS) (Local Demonstration)</h2>
+<p><b>Aim:</b> Demonstrate unsafe rendering of user input in a local Flask app, then use automatic output escaping.</p>
+<h3>Step 1 – Create folder and install Flask</h3>
+<pre><code>mkdir XSS_Practical
+cd /d XSS_Practical
+python --version
+python -m pip install flask</code></pre>
+<h3>Step 2 – Create the Python file</h3>
+<pre><code>notepad xss_demo.py</code></pre>
+<p>Paste and save this intentionally vulnerable local-only example:</p>
+<pre><code>from flask import Flask, request, render_template_string
+
+app = Flask(__name__)
+
+PAGE = """
+&lt;h2&gt;XSS Demonstration&lt;/h2&gt;
+&lt;form method="POST"&gt;
+  Enter your comment:
+  &lt;input type="text" name="comment"&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+&lt;h3&gt;Comment:&lt;/h3&gt;
+&lt;div&gt;{{ comment | safe }}&lt;/div&gt;
+"""
+
+@app.route("/", methods=["GET", "POST"])
+def home():
+    comment = request.form.get("comment", "") if request.method == "POST" else ""
+    return render_template_string(PAGE, comment=comment)
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000, debug=False)</code></pre>
+<h3>Step 3 – Run the local application</h3>
+<pre><code>python xss_demo.py</code></pre>
+<h3>Step 4 – Open the local URL</h3>
+<pre><code>http://127.0.0.1:5000</code></pre>
+<h3>Step 5 – Test ordinary text</h3>
+<p>Submit a normal comment such as <code>Hello, this is my first comment!</code>.</p>
+<h3>Step 6 – Test the harmless JavaScript alert payload</h3>
+<p>Submit this in the comment field:</p>
+<pre><code>&lt;script&gt;alert('XSS Vulnerability Found')&lt;/script&gt;</code></pre>
+<p>The intentionally vulnerable app executes the script and displays an alert popup.</p>
+<h3>Step 7 – Fix the vulnerability</h3>
+<p>In <code>xss_demo.py</code>, change the template output from:</p>
+<pre><code>&lt;div&gt;{{ comment | safe }}&lt;/div&gt;</code></pre>
+<p>to:</p>
+<pre><code>&lt;div&gt;{{ comment }}&lt;/div&gt;</code></pre>
+<p>Save and restart the Flask app. Submit the same payload again. It should appear as text rather than execute.</p>
+<div class="note danger">Keep this deliberately vulnerable application bound to <code>127.0.0.1</code>. Do not expose it to your LAN or the public internet.</div>
+</section>
+
+<section id="gpg" class="practical">
+<h2>Assignment 12 – Digital Signature Using GPG</h2>
+<p><b>Aim:</b> Generate a key pair, sign a document, verify the signature, and observe verification failure after document modification.</p>
+<h3>Step 1 – Install Gpg4win</h3>
+<p>Download and install from <a href="https://www.gpg4win.org/download.html" target="_blank" rel="noopener">Gpg4win official website</a>.</p>
+<h3>Step 2 – Check GPG</h3>
+<pre><code>gpg --version</code></pre>
+<h3>Step 3 – Create a folder</h3>
+<pre><code>mkdir GPG_Practical
+cd /d GPG_Practical</code></pre>
+<h3>Step 4 – Generate a key pair</h3>
+<pre><code>gpg --full-generate-key</code></pre>
+<p>Follow the prompts. Choose RSA and RSA if offered, select the requested key size (for example, 3072 bits), choose an expiry, enter your name/email and set a strong passphrase.</p>
+<h3>Step 5 – List public and secret keys</h3>
+<pre><code>gpg --list-keys
+gpg --list-secret-keys</code></pre>
+<h3>Step 6 – Create a document</h3>
+<pre><code>notepad message.txt</code></pre>
+<h3>Step 7 – Create a detached ASCII-armored signature</h3>
+<pre><code>gpg --armor --detach-sign --output message.txt.asc message.txt</code></pre>
+<h3>Step 8 – Verify the signature</h3>
+<pre><code>gpg --verify message.txt.asc message.txt</code></pre>
+<p>A matching signature should report <b>Good signature</b>. Independently verify the signer's public-key fingerprint to establish identity.</p>
+<h3>Step 9 – Export your public key</h3>
+<pre><code>gpg --armor --output publickey.asc --export "Your Name"</code></pre>
+<p>Replace <code>Your Name</code> with the identity used when generating the key.</p>
+<h3>Step 10 – Import another person's public key</h3>
+<pre><code>gpg --import publickey.asc</code></pre>
+<h3>Step 11 – Modify the signed document and verify again</h3>
+<pre><code>notepad message.txt
+gpg --verify message.txt.asc message.txt</code></pre>
+<p>After changing and saving the document, verification should fail.</p>
+<div class="note">Share only the public key. Never share your private key or passphrase. A “Good signature” does not by itself prove the real-world identity of the key owner.</div>
+</section>
+
+<section id="wireshark" class="practical">
+<h2>Assignment 13 – Network Traffic Analysis Using Wireshark</h2>
+<p><b>Aim:</b> Capture packets, generate test traffic, apply display filters, inspect packet details and save a capture.</p>
+<h3>Step 1 – Install Wireshark and Npcap</h3>
+<p>Download Wireshark from <a href="https://www.wireshark.org/download.html" target="_blank" rel="noopener">the official downloads page</a>. Install Npcap when prompted.</p>
+<h3>Step 2 – Inspect network configuration</h3>
+<pre><code>ipconfig
+ipconfig /all</code></pre>
+<h3>Step 3 – View current network connections</h3>
+<pre><code>netstat -ano</code></pre>
+<h3>Step 4 – Generate ICMP traffic</h3>
+<pre><code>ping 8.8.8.8</code></pre>
+<h3>Step 5 – Generate DNS traffic</h3>
+<pre><code>nslookup google.com</code></pre>
+<h3>Step 6 – Trace route</h3>
+<pre><code>tracert google.com</code></pre>
+<h3>Step 7 – Start capture</h3>
+<ol><li>Open Wireshark.</li><li>Select the active Wi-Fi or Ethernet interface.</li><li>Double-click it to start capturing.</li><li>Run the ping and DNS commands above in CMD.</li></ol>
+<h3>Step 8 – Apply display filters</h3>
+<table><tr><th>Display filter</th><th>Purpose</th></tr>
+<tr><td><code>icmp</code></td><td>Show ICMP packets</td></tr><tr><td><code>tcp</code></td><td>Show TCP packets</td></tr>
+<tr><td><code>udp</code></td><td>Show UDP packets</td></tr><tr><td><code>dns</code></td><td>Show DNS packets</td></tr>
+<tr><td><code>http</code></td><td>Show HTTP packets</td></tr><tr><td><code>ip.addr == 8.8.8.8</code></td><td>Packets involving this IP</td></tr>
+<tr><td><code>tcp.port == 443</code></td><td>TCP traffic on port 443</td></tr></table>
+<h3>Step 9 – Inspect a packet</h3>
+<p>Select a packet and inspect the Packet List, Packet Details and Packet Bytes panes. Expand Ethernet, IP, TCP/UDP or ICMP sections as appropriate.</p>
+<h3>Step 10 – Stop and save capture</h3>
+<p>Click the red Stop button, then choose File → Save As. Save as:</p>
+<pre><code>network_capture.pcapng</code></pre>
+<div class="note">HTTPS/TLS application data is encrypted. A packet capture alone normally does not reveal HTTPS passwords or message contents.</div>
+</section>
+
+<section id="safety">
+<h2>Safety, reminders & quick troubleshooting</h2>
+<ul>
+<li>Use Nmap, OpenVAS and ZAP only on systems you own or are explicitly authorized to test.</li>
+<li>Open PowerShell as Administrator for firewall changes.</li>
+<li>OpenVAS/GVM commands run in Kali Linux, not ordinary Windows CMD.</li>
+<li>Snort paths, interface IDs and version-specific options vary. Confirm your actual install path and Snort major version.</li>
+<li>For John the Ripper, use a test PDF you own and the matching Jumbo helper script / supported format.</li>
+<li>OpenSSL RSA is for short data; use hybrid encryption for large files.</li>
+<li>SQLi and XSS sample apps are intentionally vulnerable teaching demos. Keep them local and do not deploy them publicly.</li>
+<li>GPG private keys and passphrases must remain private.</li>
+<li>Wireshark captures may contain sensitive network metadata. Store and share capture files carefully.</li>
+</ul>
+<h3>Useful Windows diagnostics</h3>
+<pre><code>where nmap
+where snort
+where openssl
+where gpg
+ipconfig /all
+netstat -ano</code></pre>
+<p class="small">If a command is “not recognized”, check that the software is installed, reopen the terminal after installation, and confirm its installation directory is on PATH.</p>
+</section>
+</main>
+</div>
+<footer>
+<p>Cyber Security Practical Command Guide · Personal lab reference · Review commands against your installed software version and your instructor's lab setup.</p>
+<p>Official references: <a href="https://nmap.org/book/man.html" target="_blank" rel="noopener">Nmap</a> · <a href="https://greenbone.github.io/docs/latest/" target="_blank" rel="noopener">Greenbone</a> · <a href="https://www.snort.org/" target="_blank" rel="noopener">Snort</a> · <a href="https://www.openssl.org/docs/" target="_blank" rel="noopener">OpenSSL</a> · <a href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">OWASP ZAP</a> · <a href="https://www.wireshark.org/docs/" target="_blank" rel="noopener">Wireshark</a></p>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre=>{
+ const btn=document.createElement('button');btn.className='copy';btn.type='button';btn.textContent='Copy';
+ btn.addEventListener('click',async()=>{
+   const code=pre.querySelector('code')?.innerText || pre.innerText;
+   try{await navigator.clipboard.writeText(code);btn.textContent='Copied!';}
+   catch(e){btn.textContent='Select & copy';}
+   setTimeout(()=>btn.textContent='Copy',1400);
+ });
+ pre.appendChild(btn);
+});
+const search=document.getElementById('search');
+const sections=[...document.querySelectorAll('main section')];
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();
+ sections.forEach(s=>{s.classList.toggle('hidden',!!q&&!s.innerText.toLowerCase().includes(q));});
+});
+document.getElementById('clear').addEventListener('click',()=>{search.value='';search.dispatchEvent(new Event('input'));search.focus();});
+</script>
+</body>
+</html>
